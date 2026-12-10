@@ -23,6 +23,10 @@ const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 // <custom:imports>
+const IntentFlascheAufnehmenPage = lazy(() => import('@/pages/intents/FlascheAufnehmenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentVerkostungErfassenPage = lazy(() => import('@/pages/intents/VerkostungErfassenPage'));
+const IntentFuellstandAendernPage = lazy(() => import('@/pages/intents/FuellstandAendernPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -118,6 +122,9 @@ export default function App() {
                 <Route path="dateien/:appId/:identifier" element={<FilesPage />} />
                 <Route path="oeffentliche-seiten" element={<PublicPagesPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/flasche-aufnehmen" element={<Suspense fallback={<DashboardSkeleton />}><IntentFlascheAufnehmenPage /></Suspense>} />
+                <Route path="intents/verkostung-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentVerkostungErfassenPage /></Suspense>} />
+                <Route path="intents/fuellstand-aendern" element={<Suspense fallback={<DashboardSkeleton />}><IntentFuellstandAendernPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
