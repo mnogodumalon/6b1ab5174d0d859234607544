@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Eine persönliche Verwaltung deiner Whisky-Sammlung. Du führst Brennereien, deine Flaschen mit Kaufdaten, Füllstand und Lagerort sowie deine Verkostungen mit Nase, Gaumen, Abgang und Bewertung von 0 bis 100. Neue Flaschen und Verkostungen erfasst du in geführten Abläufen, der Füllstand lässt sich direkt ändern. Die Übersicht zeigt, was ungeöffnet im Regal steht, was angebrochen ist und was du zuletzt verkostet hast.",
+    "outside_users": [],
+    "roles": [
+      "Sammler (Besitzer der Sammlung)"
+    ],
+    "main_tasks": [
+      "Flasche in die Sammlung aufnehmen",
+      "Verkostung zu einer Flasche erfassen",
+      "Flasche öffnen oder als leer markieren",
+      "Brennereien pflegen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Sammler (Besitzer der Sammlung)",
+        "role": "administrator",
+        "apps": [
+          "brennereien",
+          "flaschen",
+          "verkostungen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "flasche-aufnehmen",
+      "label": {
+        "de": "Flasche aufnehmen",
+        "en": "Add bottle"
+      },
+      "description": "Eine neue Flasche mit Brennerei, Kaufdaten und Lagerort in die Sammlung aufnehmen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "flaschen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "brennerei": "picked",
+            "bezeichnung": "user",
+            "whisky_typ": "user",
+            "alter_jahre": "user",
+            "jahrgang": "user",
+            "alkoholgehalt": "user",
+            "flaschengroesse": "user",
+            "fassart": "user",
+            "abfueller": "user",
+            "kaufdatum": "user",
+            "kaufpreis": "user",
+            "kaufort": "user",
+            "lagerort": "user",
+            "anzahl": "user",
+            "bemerkungen": "user",
+            "fuellstand": "fixed:ungeoeffnet"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `flasche-aufnehmen` — Flasche aufnehmen\nEine neue Flasche mit Brennerei, Kaufdaten und Lagerort in die Sammlung aufnehmen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useFlascheAufnehmenFlow } from '@/lib/journey/flows/FlascheAufnehmen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: brennerei), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Brennerei aus der Liste wählen\n2. Bezeichnung, Whisky-Typ, Alter, Jahrgang, Alkoholgehalt und Flaschengröße erfassen\n3. Kaufdatum, Kaufpreis, Kaufort, Lagerort und Anzahl erfassen\n4. Füllstand wird auf Ungeöffnet gesetzt\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `flaschen`:\n    - `brennerei`: from the record the user picks in this flow\n    - `bezeichnung`: the user enters it (bind it through the layer: form.field/…)\n    - `whisky_typ`: the user enters it (bind it through the layer: form.field/…)\n    - `alter_jahre`: the user enters it (bind it through the layer: form.field/…)\n    - `jahrgang`: the user enters it (bind it through the layer: form.field/…)\n    - `alkoholgehalt`: the user enters it (bind it through the layer: form.field/…)\n    - `flaschengroesse`: the user enters it (bind it through the layer: form.field/…)\n    - `fassart`: the user enters it (bind it through the layer: form.field/…)\n    - `abfueller`: the user enters it (bind it through the layer: form.field/…)\n    - `kaufdatum`: the user enters it (bind it through the layer: form.field/…)\n    - `kaufpreis`: the user enters it (bind it through the layer: form.field/…)\n    - `kaufort`: the user enters it (bind it through the layer: form.field/…)\n    - `lagerort`: the user enters it (bind it through the layer: form.field/…)\n    - `anzahl`: the user enters it (bind it through the layer: form.field/…)\n    - `bemerkungen`: the user enters it (bind it through the layer: form.field/…)\n    - `fuellstand`: fixed value `ungeoeffnet` — set it in the plan step's values, never ask\n\n## Reads\n- `brennereien` columns name, land, region\n\n## Success page\n- shows: `flaschen.bezeichnung`, `flaschen.fuellstand`\n- next flows to offer: `verkostung-erfassen`\n\n## Never write these — another flow or a tool owns them\n- `verkostungen.flasche` (owner: intent `verkostung-erfassen`)\n- `verkostungen.verkostungsdatum` (owner: intent `verkostung-erfassen`)\n- `verkostungen.farbe` (owner: intent `verkostung-erfassen`)\n- `verkostungen.nase` (owner: intent `verkostung-erfassen`)\n- `verkostungen.gaumen` (owner: intent `verkostung-erfassen`)\n- `verkostungen.abgang` (owner: intent `verkostung-erfassen`)\n- `verkostungen.bewertung` (owner: intent `verkostung-erfassen`)\n- `verkostungen.notizen` (owner: intent `verkostung-erfassen`)\n"
+    },
+    {
+      "slug": "verkostung-erfassen",
+      "label": {
+        "de": "Verkostung erfassen",
+        "en": "Record tasting"
+      },
+      "description": "Eine Verkostung zu einer Flasche mit Nase, Gaumen, Abgang und Bewertung festhalten.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "verkostungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "flasche": "picked",
+            "verkostungsdatum": "derived:today",
+            "farbe": "user",
+            "nase": "user",
+            "gaumen": "user",
+            "abgang": "user",
+            "bewertung": "user",
+            "notizen": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        },
+        {
+          "entity": "flaschen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "fuellstand": "fixed:angebrochen"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `verkostung-erfassen` — Verkostung erfassen\nEine Verkostung zu einer Flasche mit Nase, Gaumen, Abgang und Bewertung festhalten.\n\n## Your hook — import it, never rebuild what it owns\n`import { useVerkostungErfassenFlow } from '@/lib/journey/flows/VerkostungErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: flasche), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `flaschen`: `{...flow.picks.flaschen.select} {...flow.pick('flaschen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Flasche wählen, die nicht leer ist\n2. Verkostungsdatum und Farbe erfassen\n3. Nase, Gaumen und Abgang beschreiben\n4. Bewertung von 0 bis 100 und Notizen erfassen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `verkostungen`:\n    - `flasche`: from the record the user picks in this flow\n    - `verkostungsdatum`: derived: today() — set it in the plan step, never ask\n    - `farbe`: the user enters it (bind it through the layer: form.field/…)\n    - `nase`: the user enters it (bind it through the layer: form.field/…)\n    - `gaumen`: the user enters it (bind it through the layer: form.field/…)\n    - `abgang`: the user enters it (bind it through the layer: form.field/…)\n    - `bewertung`: the user enters it (bind it through the layer: form.field/…)\n    - `notizen`: the user enters it (bind it through the layer: form.field/…)\n- updates `flaschen`:\n    - `fuellstand`: fixed value `angebrochen` — set it in the plan step's values, never ask\n\n## Reads\n- `flaschen` columns bezeichnung, brennerei, fuellstand\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Flasche wieder auf ungeöffnet setzen“ sets fuellstand=ungeoeffnet\n- shows: `verkostungen.flasche`, `verkostungen.bewertung`\n- next flows to offer: `flasche-aufnehmen`\n\n## Never write these — another flow or a tool owns them\n- `flaschen.brennerei` (owner: intent `flasche-aufnehmen`)\n- `flaschen.bezeichnung` (owner: intent `flasche-aufnehmen`)\n- `flaschen.whisky_typ` (owner: intent `flasche-aufnehmen`)\n- `flaschen.alter_jahre` (owner: intent `flasche-aufnehmen`)\n- `flaschen.jahrgang` (owner: intent `flasche-aufnehmen`)\n- `flaschen.alkoholgehalt` (owner: intent `flasche-aufnehmen`)\n- `flaschen.flaschengroesse` (owner: intent `flasche-aufnehmen`)\n- `flaschen.fassart` (owner: intent `flasche-aufnehmen`)\n- `flaschen.abfueller` (owner: intent `flasche-aufnehmen`)\n- `flaschen.kaufdatum` (owner: intent `flasche-aufnehmen`)\n- `flaschen.kaufpreis` (owner: intent `flasche-aufnehmen`)\n- `flaschen.kaufort` (owner: intent `flasche-aufnehmen`)\n- `flaschen.lagerort` (owner: intent `flasche-aufnehmen`)\n- `flaschen.anzahl` (owner: intent `flasche-aufnehmen`)\n- `flaschen.bemerkungen` (owner: intent `flasche-aufnehmen`)\n"
+    },
+    {
+      "slug": "fuellstand-aendern",
+      "label": {
+        "de": "Flasche öffnen oder leeren",
+        "en": "Open or empty bottle"
+      },
+      "description": "Den Füllstand einer Flasche auf angebrochen oder leer setzen.",
+      "priority": "nice",
+      "writes": [
+        {
+          "entity": "flaschen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "fuellstand": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `fuellstand-aendern` — Flasche öffnen oder leeren\nDen Füllstand einer Flasche auf angebrochen oder leer setzen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useFuellstandAendernFlow } from '@/lib/journey/flows/FuellstandAendern';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `flaschen`: `{...flow.picks.flaschen.select} {...flow.pick('flaschen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Flasche aus den nicht leeren Flaschen wählen\n2. Neuen Füllstand wählen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `flaschen`:\n    - `fuellstand`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `flaschen` columns bezeichnung, brennerei, fuellstand, lagerort\n\n## Success page\n- the review ends with ONE button per way to finish — spread `variants={flow.actions}` onto <SummaryStep>, never write your own confirm buttons: „Als angebrochen markieren“ sets fuellstand=angebrochen; „Als leer markieren“ sets fuellstand=leer\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Füllstand zurücksetzen“ sets fuellstand=ungeoeffnet\n- shows: `flaschen.bezeichnung`, `flaschen.fuellstand`\n- next flows to offer: `verkostung-erfassen`\n\n## Never write these — another flow or a tool owns them\n- `flaschen.brennerei` (owner: intent `flasche-aufnehmen`)\n- `flaschen.bezeichnung` (owner: intent `flasche-aufnehmen`)\n- `flaschen.whisky_typ` (owner: intent `flasche-aufnehmen`)\n- `flaschen.alter_jahre` (owner: intent `flasche-aufnehmen`)\n- `flaschen.jahrgang` (owner: intent `flasche-aufnehmen`)\n- `flaschen.alkoholgehalt` (owner: intent `flasche-aufnehmen`)\n- `flaschen.flaschengroesse` (owner: intent `flasche-aufnehmen`)\n- `flaschen.fassart` (owner: intent `flasche-aufnehmen`)\n- `flaschen.abfueller` (owner: intent `flasche-aufnehmen`)\n- `flaschen.kaufdatum` (owner: intent `flasche-aufnehmen`)\n- `flaschen.kaufpreis` (owner: intent `flasche-aufnehmen`)\n- `flaschen.kaufort` (owner: intent `flasche-aufnehmen`)\n- `flaschen.lagerort` (owner: intent `flasche-aufnehmen`)\n- `flaschen.anzahl` (owner: intent `flasche-aufnehmen`)\n- `flaschen.bemerkungen` (owner: intent `flasche-aufnehmen`)\n- `verkostungen.flasche` (owner: intent `verkostung-erfassen`)\n- `verkostungen.verkostungsdatum` (owner: intent `verkostung-erfassen`)\n- `verkostungen.farbe` (owner: intent `verkostung-erfassen`)\n- `verkostungen.nase` (owner: intent `verkostung-erfassen`)\n- `verkostungen.gaumen` (owner: intent `verkostung-erfassen`)\n- `verkostungen.abgang` (owner: intent `verkostung-erfassen`)\n- `verkostungen.bewertung` (owner: intent `verkostung-erfassen`)\n- `verkostungen.notizen` (owner: intent `verkostung-erfassen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Sammlung als Tabelle ansehen, suchen und sortieren",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Sammlung als CSV oder Excel exportieren",
+      "feature": "csv_json_export"
+    },
+    {
+      "wish": "Flaschen je Whisky-Typ oder Brennerei zählen",
+      "feature": "distribution_view"
+    },
+    {
+      "wish": "Brennereien und Flaschen einzeln bearbeiten",
+      "feature": "record_form"
+    }
+  ],
+  "ownership": {
+    "flaschen": {
+      "brennerei": "intent:flasche-aufnehmen",
+      "bezeichnung": "intent:flasche-aufnehmen",
+      "whisky_typ": "intent:flasche-aufnehmen",
+      "alter_jahre": "intent:flasche-aufnehmen",
+      "jahrgang": "intent:flasche-aufnehmen",
+      "alkoholgehalt": "intent:flasche-aufnehmen",
+      "flaschengroesse": "intent:flasche-aufnehmen",
+      "fassart": "intent:flasche-aufnehmen",
+      "abfueller": "intent:flasche-aufnehmen",
+      "kaufdatum": "intent:flasche-aufnehmen",
+      "kaufpreis": "intent:flasche-aufnehmen",
+      "kaufort": "intent:flasche-aufnehmen",
+      "lagerort": "intent:flasche-aufnehmen",
+      "anzahl": "intent:flasche-aufnehmen",
+      "bemerkungen": "intent:flasche-aufnehmen",
+      "fuellstand": "intent:fuellstand-aendern"
+    },
+    "verkostungen": {
+      "flasche": "intent:verkostung-erfassen",
+      "verkostungsdatum": "intent:verkostung-erfassen",
+      "farbe": "intent:verkostung-erfassen",
+      "nase": "intent:verkostung-erfassen",
+      "gaumen": "intent:verkostung-erfassen",
+      "abgang": "intent:verkostung-erfassen",
+      "bewertung": "intent:verkostung-erfassen",
+      "notizen": "intent:verkostung-erfassen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Anzahl Flaschen nach Füllstand (ungeöffnet, angebrochen, leer)",
+      "Angebrochene Flaschen",
+      "Zuletzt verkostete Whiskys mit Bewertung",
+      "Sammlungswert aus Kaufpreisen"
+    ],
+    "hints": [
+      "Leere Flaschen standardmäßig ausblenden",
+      "Verkostungen nach Bewertung absteigend zeigen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

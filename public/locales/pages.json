@@ -1,0 +1,30 @@
+{
+  "pages": {
+    "en": {
+      "Alle Flaschen im Regal wurden verkostet": "All bottles on the shelf have been tasted",
+      "Beste Verkostungen": "Top tastings",
+      "Flasche aufnehmen": "Add bottle",
+      "Gesamt aus Kaufpreisen: {0}": "Total of purchase prices: {0}",
+      "Im Regal": "On the shelf",
+      "Noch keine Verkostung erfasst": "No tasting logged yet",
+      "Noch nicht verkostet": "Not yet tasted",
+      "Noch ungetestet": "Not yet tasted",
+      "Nur noch nicht verkostete Flaschen": "Only bottles not yet tasted",
+      "Sammlungswert": "Collection value",
+      "Sammlungswert nach Whisky-Typ": "Collection value by whisky type",
+      "Verkostung erfassen": "Log tasting",
+      "Whisky-Sammlung": "Whisky Collection",
+      "Whisky-Typ": "Whisky type",
+      "offen": "open",
+      "ohne Bewertung": "no rating",
+      "{0} Angebrochen: {1}.": "{0} Opened: {1}.",
+      "{0} Jahre": "{0} years",
+      "{0} Nimm deine erste Flasche in die Sammlung auf.": "{0} Add your first bottle to the collection.",
+      "{0} Punkte": "{0} points",
+      "{0} {1} warten im Regal.": "{0} {1} waiting on the shelf.",
+      "Öffnen": "Open",
+      "Ø Bewertung": "Avg. rating"
+    }
+  },
+  "v": 1
+}
