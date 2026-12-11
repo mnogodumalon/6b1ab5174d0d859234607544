@@ -43,9 +43,9 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
-  { path: '/intents/flasche-aufnehmen', label: { de: 'Flasche aufnehmen', en: 'Add bottle' }, icon: IconBottle, description: 'Eine neue Flasche mit Brennerei, Kaufdaten und Lagerort in die Sammlung aufnehmen.' },
-  { path: '/intents/verkostung-erfassen', label: { de: 'Verkostung erfassen', en: 'Record tasting' }, icon: IconGlassFull, description: 'Eine Verkostung zu einer Flasche mit Nase, Gaumen, Abgang und Bewertung festhalten.' },
-  { path: '/intents/fuellstand-aendern', label: { de: 'Flasche öffnen oder leeren', en: 'Open or empty bottle' }, icon: IconBottleOff, description: 'Den Füllstand einer Flasche auf angebrochen oder leer setzen.' },
+  { path: '/intents/flasche-aufnehmen', label: { de: 'Flasche aufnehmen', en: 'Add bottle' }, icon: IconBottle, description: { de: 'Eine neue Flasche mit Brennerei, Kaufdaten und Lagerort in die Sammlung aufnehmen.', en: 'Add a new bottle to the collection with distillery, purchase details, and storage location.' } },
+  { path: '/intents/verkostung-erfassen', label: { de: 'Verkostung erfassen', en: 'Record tasting' }, icon: IconGlassFull, description: { de: 'Eine Verkostung zu einer Flasche mit Nase, Gaumen, Abgang und Bewertung festhalten.', en: 'Record a tasting for a bottle with nose, palate, finish, and rating.' } },
+  { path: '/intents/fuellstand-aendern', label: { de: 'Flasche öffnen oder leeren', en: 'Open or empty bottle' }, icon: IconBottleOff, description: { de: 'Den Füllstand einer Flasche auf angebrochen oder leer setzen.', en: 'Set a bottle\'s fill level to opened or empty.' } },
   // </custom:intents>
 ];
 
@@ -65,5 +65,5 @@ export const INTENTS_PENDING = false;
  * pulsing "werden erstellt …" in every deployed Phase-1 bundle forever — no
  * code path redeploys Phase 1 without the flag (live 03.09.2026).
  */
-export const INTENTS_PENDING_SINCE: string | null = '2026-12-10T14:20:55+00:00';
+export const INTENTS_PENDING_SINCE: string | null = null;
 export const PENDING_MAX_MINUTES = 30;

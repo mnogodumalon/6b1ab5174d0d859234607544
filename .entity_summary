@@ -52,17 +52,17 @@ There is NO `@/config/appIds`, no `@/config/lookupOptions` and no
 createRecordUrl from the service. Note the lowercase `l` in the service path.
 
 - Brennereien (brennereien): name!^[string/text] "Name der Brennerei", land!^[string/text], region^[string/text], gruendungsjahr^[number], website^[string/url], beschreibung[string/textarea]
-  ≡ 3 records at build time
+  ≡ 8 records at build time
   · website: An URL value according to RFC 3986 (or `null`/`None`).
   ⚙ getBrennereien() · getBrennereienEntry(id) · createBrennereienEntry(fields) · updateBrennereienEntry(id, fields) · deleteBrennereienEntry(id) · queryBrennereien({ filter, orderby, limit, offset, fields }) · countBrennereien(filter?)
 - Flaschen (flaschen): bezeichnung!^[string/text], brennerei^[applookup/select], whisky_typ^[lookup/select: single_malt|blended_malt|blended_scotch|single_grain|bourbon|rye|irish_whiskey|japanischer_whisky|sonstiger], alter_jahre^[number] "Alter in Jahren", jahrgang^[number], alkoholgehalt[number] "Alkoholgehalt in % vol", flaschengroesse[number] "Flaschengröße in ml", fassart[string/text], abfueller[string/text], kaufdatum[date/date], kaufpreis[number] "Kaufpreis in Euro", kaufort[string/text], fuellstand![lookup/radio: ungeoeffnet|angebrochen|leer], lagerort[string/text], anzahl[number] "Anzahl der Flaschen", bemerkungen[string/textarea]
-  ≡ 3 records at build time
+  ≡ 9 records at build time
   ◈ fuellstand → choice (3 options, ChoiceGroup) · brennerei → record (brennereien, EntitySelectStep)
   ⚙ getFlaschen() · getFlaschenEntry(id) · createFlaschenEntry(fields) · updateFlaschenEntry(id, fields) · deleteFlaschenEntry(id) · queryFlaschen({ filter, orderby, limit, offset, fields }) · countFlaschen(filter?)
   ✚ EnrichedFlaschen adds ONLY brennereiName — via enrichFlaschen(flaschen, { brennereienMap }), all maps required
   → brennerei links to app_id 6b1ab5061b13bbe1485138a2
 - Verkostungen (verkostungen): flasche!^[applookup/select], verkostungsdatum!^[date/date], farbe^[string/text], nase^[string/textarea], gaumen^[string/textarea], abgang[string/textarea], bewertung[number] "Gesamtbewertung in Punkten (0 bis 100)", notizen[string/textarea]
-  ≡ 3 records at build time
+  ≡ 8 records at build time
   ◈ flasche → record (flaschen, EntitySelectStep)
   ⚙ getVerkostungen() · getVerkostungenEntry(id) · createVerkostungenEntry(fields) · updateVerkostungenEntry(id, fields) · deleteVerkostungenEntry(id) · queryVerkostungen({ filter, orderby, limit, offset, fields }) · countVerkostungen(filter?)
   ✚ EnrichedVerkostungen adds ONLY flascheName — via enrichVerkostungen(verkostungen, { flaschenMap }), all maps required

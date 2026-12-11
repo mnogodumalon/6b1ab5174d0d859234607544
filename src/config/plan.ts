@@ -36,13 +36,13 @@ export const PLAN_SUMMARY = "Eine persönliche Verwaltung deiner Whisky-Sammlung
  *  names ONE record, so it reads the singular (J-6, 03.11.2026: „Auswertungen:
  *  Sommerfest“ for one record); the app label is the list's plural. */
 export const NOUNS: Record<string, { one: string; many: string }> = {
-  "brennereien": {
-    "one": "Brennerei",
-    "many": "Brennereien"
-  },
   "flaschen": {
     "one": "Flasche",
     "many": "Flaschen"
+  },
+  "brennereien": {
+    "one": "Brennerei",
+    "many": "Brennereien"
   },
   "verkostungen": {
     "one": "Verkostung",

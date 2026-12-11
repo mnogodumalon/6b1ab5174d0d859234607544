@@ -345,7 +345,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="flasche">{labelFor('flasche')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Combobox
           id="flasche"
-          placeholder="Welche Flasche?"
+          placeholder=""
           items={flaschenListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('flaschen', r.fields as Record<string, unknown>) || r.record_id,
@@ -365,7 +365,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="verkostungsdatum">{labelFor('verkostungsdatum')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <DatePicker
           id="verkostungsdatum"
-          placeholder="Wann war die Verkostung?"
+          placeholder=""
           mode="date"
           value={fields.verkostungsdatum ?? null}
           onChange={v => setFields(f => ({ ...f, verkostungsdatum: v ?? undefined }))}
@@ -381,7 +381,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="farbe">{labelFor('farbe')}</Label>
         <Input
           id="farbe"
-          placeholder="z. B. Bernstein, Goldgelb"
+          placeholder=""
           value={fields.farbe ?? ''}
           onChange={e => setFields(f => ({ ...f, farbe: e.target.value }))}
         />
@@ -392,7 +392,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="nase">{labelFor('nase')}</Label>
         <Textarea
           id="nase"
-          placeholder="Welche Aromen riechst du?"
+          placeholder=""
           value={fields.nase ?? ''}
           onChange={e => setFields(f => ({ ...f, nase: e.target.value }))}
           rows={3}
@@ -404,7 +404,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="gaumen">{labelFor('gaumen')}</Label>
         <Textarea
           id="gaumen"
-          placeholder="Welche Aromen schmeckst du?"
+          placeholder=""
           value={fields.gaumen ?? ''}
           onChange={e => setFields(f => ({ ...f, gaumen: e.target.value }))}
           rows={3}
@@ -416,7 +416,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="abgang">{labelFor('abgang')}</Label>
         <Textarea
           id="abgang"
-          placeholder="Wie klingt er nach?"
+          placeholder=""
           value={fields.abgang ?? ''}
           onChange={e => setFields(f => ({ ...f, abgang: e.target.value }))}
           rows={3}
@@ -432,7 +432,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'bewertung')}
-          placeholder="z. B. 87"
+          placeholder=""
           value={fields.bewertung !== undefined ? fields.bewertung : (computedValues['bewertung'] ?? '')}
           onChange={e => setFields(f => ({ ...f, bewertung: clampNumberValue(formEnhancements, 'bewertung', e.target.value) }))}
         />
@@ -443,7 +443,7 @@ export function VerkostungenDialog({ open, onClose, onSubmit, defaultValues, rec
         <Label htmlFor="notizen">{labelFor('notizen')}</Label>
         <Textarea
           id="notizen"
-          placeholder="Weitere Eindrücke"
+          placeholder=""
           value={fields.notizen ?? ''}
           onChange={e => setFields(f => ({ ...f, notizen: e.target.value }))}
           rows={3}

@@ -1900,7 +1900,7 @@ export const LABELS: Record<CoreLocale, LabelBundle> = {
           "fassart": "Cask Type",
           "abfueller": "Bottler",
           "kaufdatum": "Purchase Date",
-          "kaufpreis": "Purchase Price in Euro",
+          "kaufpreis": "Purchase Price in Euros",
           "kaufort": "Place of Purchase",
           "fuellstand": "Fill Level",
           "lagerort": "Storage Location",

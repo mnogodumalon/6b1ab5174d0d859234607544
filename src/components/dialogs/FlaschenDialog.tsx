@@ -362,7 +362,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="bezeichnung">{labelFor('bezeichnung')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="bezeichnung"
-          placeholder="z. B. Lagavulin 16"
+          placeholder=""
           value={fields.bezeichnung ?? ''}
           onChange={e => setFields(f => ({ ...f, bezeichnung: e.target.value }))}
           required
@@ -377,7 +377,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="brennerei">{labelFor('brennerei')}</Label>
         <Combobox
           id="brennerei"
-          placeholder="Welche Brennerei?"
+          placeholder=""
           items={brennereienListAll.map(r => ({
             id: r.record_id,
             label: displayNameOf('brennereien', r.fields as Record<string, unknown>) || r.record_id,
@@ -396,7 +396,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
           value={lookupKey(fields.whisky_typ) ?? ''}
           onValueChange={v => setFields(f => ({ ...f, whisky_typ: v === 'none' ? undefined : v as any }))}
         >
-          <SelectTrigger id="whisky_typ" className="max-sm:h-11"><SelectValue placeholder="z. B. Single Malt, Bourbon" /></SelectTrigger>
+          <SelectTrigger id="whisky_typ" className="max-sm:h-11"><SelectValue placeholder="" /></SelectTrigger>
           <SelectContent>
             <SelectItem value="none">—</SelectItem>
             <SelectItem value="single_malt">{lookupLabel('flaschen', 'whisky_typ', 'single_malt') ?? 'Single Malt'}</SelectItem>
@@ -421,7 +421,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'alter_jahre')}
-          placeholder="z. B. 12"
+          placeholder=""
           value={fields.alter_jahre !== undefined ? fields.alter_jahre : (computedValues['alter_jahre'] ?? '')}
           onChange={e => setFields(f => ({ ...f, alter_jahre: clampNumberValue(formEnhancements, 'alter_jahre', e.target.value) }))}
         />
@@ -436,7 +436,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'jahrgang')}
-          placeholder="z. B. 2010"
+          placeholder=""
           value={fields.jahrgang !== undefined ? fields.jahrgang : (computedValues['jahrgang'] ?? '')}
           onChange={e => setFields(f => ({ ...f, jahrgang: clampNumberValue(formEnhancements, 'jahrgang', e.target.value) }))}
         />
@@ -451,7 +451,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'alkoholgehalt')}
-          placeholder="z. B. 43"
+          placeholder=""
           value={fields.alkoholgehalt !== undefined ? fields.alkoholgehalt : (computedValues['alkoholgehalt'] ?? '')}
           onChange={e => setFields(f => ({ ...f, alkoholgehalt: clampNumberValue(formEnhancements, 'alkoholgehalt', e.target.value) }))}
         />
@@ -466,7 +466,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'flaschengroesse')}
-          placeholder="z. B. 700"
+          placeholder=""
           value={fields.flaschengroesse !== undefined ? fields.flaschengroesse : (computedValues['flaschengroesse'] ?? '')}
           onChange={e => setFields(f => ({ ...f, flaschengroesse: clampNumberValue(formEnhancements, 'flaschengroesse', e.target.value) }))}
         />
@@ -477,7 +477,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="fassart">{labelFor('fassart')}</Label>
         <Input
           id="fassart"
-          placeholder="z. B. Sherry Cask"
+          placeholder=""
           value={fields.fassart ?? ''}
           onChange={e => setFields(f => ({ ...f, fassart: e.target.value }))}
         />
@@ -488,7 +488,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="abfueller">{labelFor('abfueller')}</Label>
         <Input
           id="abfueller"
-          placeholder="z. B. Gordon & MacPhail"
+          placeholder=""
           value={fields.abfueller ?? ''}
           onChange={e => setFields(f => ({ ...f, abfueller: e.target.value }))}
         />
@@ -499,7 +499,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="kaufdatum">{labelFor('kaufdatum')}</Label>
         <DatePicker
           id="kaufdatum"
-          placeholder="Wann gekauft?"
+          placeholder=""
           mode="date"
           value={fields.kaufdatum ?? null}
           onChange={v => setFields(f => ({ ...f, kaufdatum: v ?? undefined }))}
@@ -515,7 +515,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'kaufpreis')}
-          placeholder="z. B. 54.90"
+          placeholder=""
           value={fields.kaufpreis !== undefined ? fields.kaufpreis : (computedValues['kaufpreis'] ?? '')}
           onChange={e => setFields(f => ({ ...f, kaufpreis: clampNumberValue(formEnhancements, 'kaufpreis', e.target.value) }))}
         />
@@ -526,7 +526,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="kaufort">{labelFor('kaufort')}</Label>
         <Input
           id="kaufort"
-          placeholder="z. B. Whiskyhändler Köln"
+          placeholder=""
           value={fields.kaufort ?? ''}
           onChange={e => setFields(f => ({ ...f, kaufort: e.target.value }))}
         />
@@ -586,7 +586,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="lagerort">{labelFor('lagerort')}</Label>
         <Input
           id="lagerort"
-          placeholder="z. B. Vitrine oben"
+          placeholder=""
           value={fields.lagerort ?? ''}
           onChange={e => setFields(f => ({ ...f, lagerort: e.target.value }))}
         />
@@ -601,7 +601,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'anzahl')}
-          placeholder="z. B. 1"
+          placeholder=""
           value={fields.anzahl !== undefined ? fields.anzahl : (computedValues['anzahl'] ?? '')}
           onChange={e => setFields(f => ({ ...f, anzahl: clampNumberValue(formEnhancements, 'anzahl', e.target.value) }))}
         />
@@ -612,7 +612,7 @@ export function FlaschenDialog({ open, onClose, onSubmit, defaultValues, recordI
         <Label htmlFor="bemerkungen">{labelFor('bemerkungen')}</Label>
         <Textarea
           id="bemerkungen"
-          placeholder="Notizen zur Flasche"
+          placeholder=""
           value={fields.bemerkungen ?? ''}
           onChange={e => setFields(f => ({ ...f, bemerkungen: e.target.value }))}
           rows={3}

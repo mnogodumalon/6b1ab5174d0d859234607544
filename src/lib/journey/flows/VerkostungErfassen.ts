@@ -1,7 +1,7 @@
 /**
  * useVerkostungErfassenFlow — the plumbing of the flow « Verkostung erfassen », generated from the plan.
  *
- * Writes `verkostungen`: asks `flasche`, `farbe`, `nase`, `gaumen`, `abgang`, `bewertung`, `notizen`; sets `verkostungsdatum` itself.
+ * Writes `verkostungen`: asks `nase`, `farbe`, `abgang`, `gaumen`, `flasche`, `notizen`, `bewertung`; sets `verkostungsdatum` itself.
 Changes `flaschen`: the record to change is picked (`flow.pick('flaschen')`), the form is prefilled with its values; ; sets `fuellstand` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
@@ -17,18 +17,18 @@ Changes `flaschen`: the record to change is picked (`flow.pick('flaschen')`), th
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useVerkostungErfassenFlow({
- *     steps: { flaschen: 1, flasche: 2, farbe: 3, nase: 3, gaumen: 3, abgang: 3, bewertung: 3, notizen: 3 },
+ *     steps: { flaschen: 1, flasche: 2, nase: 3, farbe: 3, abgang: 3, gaumen: 3, notizen: 3, bewertung: 3 },
  *     items: { flasche: r => ({ id: r.id, title: fieldText(r, 'bezeichnung') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.flasche.select} {...flow.pick('flasche')} />
  *     // the record this flow changes: <EntitySelectStep {...flow.picks.flaschen.select} {...flow.pick('flaschen')} />
- *     <Bound form={flow.forms.verkostungen} name="farbe" />
  *     <Bound form={flow.forms.verkostungen} name="nase" />
- *     <Bound form={flow.forms.verkostungen} name="gaumen" />
+ *     <Bound form={flow.forms.verkostungen} name="farbe" />
  *     <Bound form={flow.forms.verkostungen} name="abgang" />
- *     <Bound form={flow.forms.verkostungen} name="bewertung" />
+ *     <Bound form={flow.forms.verkostungen} name="gaumen" />
  *     <Bound form={flow.forms.verkostungen} name="notizen" />
+ *     <Bound form={flow.forms.verkostungen} name="bewertung" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} undo={flow.undo} />}
@@ -138,10 +138,10 @@ export function useVerkostungErfassenFlow(options: VerkostungErfassenFlowOptions
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const [flaschenTargetId, setFlaschenTargetId] = useState<string | null>(null);
   const verkostungen = useStepForm('verkostungen', {
-    fields: ["flasche", "farbe", "nase", "gaumen", "abgang", "bewertung", "notizen"],
-    steps: only(steps, ["flasche", "farbe", "nase", "gaumen", "abgang", "bewertung", "notizen"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["flasche", "farbe", "nase", "gaumen", "abgang", "bewertung", "notizen"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["flasche", "farbe", "nase", "gaumen", "abgang", "bewertung", "notizen"]),
+    fields: ["nase", "farbe", "abgang", "gaumen", "flasche", "notizen", "bewertung"],
+    steps: only(steps, ["nase", "farbe", "abgang", "gaumen", "flasche", "notizen", "bewertung"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["nase", "farbe", "abgang", "gaumen", "flasche", "notizen", "bewertung"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["nase", "farbe", "abgang", "gaumen", "flasche", "notizen", "bewertung"]),
   });
   const flaschen = useStepForm('flaschen', {
     fields: [],
@@ -246,12 +246,12 @@ export function useVerkostungErfassenFlow(options: VerkostungErfassenFlowOptions
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
-    { const v = linkedParams.get('farbe'); if (v !== null && isEmptyValue(verkostungen.get('farbe'))) (verkostungen.set as (k: string, v: unknown) => void)('farbe', coerce(verkostungen, 'farbe', v)); }
     { const v = linkedParams.get('nase'); if (v !== null && isEmptyValue(verkostungen.get('nase'))) (verkostungen.set as (k: string, v: unknown) => void)('nase', coerce(verkostungen, 'nase', v)); }
-    { const v = linkedParams.get('gaumen'); if (v !== null && isEmptyValue(verkostungen.get('gaumen'))) (verkostungen.set as (k: string, v: unknown) => void)('gaumen', coerce(verkostungen, 'gaumen', v)); }
+    { const v = linkedParams.get('farbe'); if (v !== null && isEmptyValue(verkostungen.get('farbe'))) (verkostungen.set as (k: string, v: unknown) => void)('farbe', coerce(verkostungen, 'farbe', v)); }
     { const v = linkedParams.get('abgang'); if (v !== null && isEmptyValue(verkostungen.get('abgang'))) (verkostungen.set as (k: string, v: unknown) => void)('abgang', coerce(verkostungen, 'abgang', v)); }
-    { const v = linkedParams.get('bewertung'); if (v !== null && isEmptyValue(verkostungen.get('bewertung'))) (verkostungen.set as (k: string, v: unknown) => void)('bewertung', coerce(verkostungen, 'bewertung', v)); }
+    { const v = linkedParams.get('gaumen'); if (v !== null && isEmptyValue(verkostungen.get('gaumen'))) (verkostungen.set as (k: string, v: unknown) => void)('gaumen', coerce(verkostungen, 'gaumen', v)); }
     { const v = linkedParams.get('notizen'); if (v !== null && isEmptyValue(verkostungen.get('notizen'))) (verkostungen.set as (k: string, v: unknown) => void)('notizen', coerce(verkostungen, 'notizen', v)); }
+    { const v = linkedParams.get('bewertung'); if (v !== null && isEmptyValue(verkostungen.get('bewertung'))) (verkostungen.set as (k: string, v: unknown) => void)('bewertung', coerce(verkostungen, 'bewertung', v)); }
     {
       const cur = forms.verkostungen.get('flasche');
       const fromLink = linkedParams.get('flasche');

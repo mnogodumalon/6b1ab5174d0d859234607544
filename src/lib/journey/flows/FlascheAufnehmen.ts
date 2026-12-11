@@ -1,7 +1,7 @@
 /**
  * useFlascheAufnehmenFlow — the plumbing of the flow « Flasche aufnehmen », generated from the plan.
  *
- * Writes `flaschen`: asks `brennerei`, `bezeichnung`, `whisky_typ`, `alter_jahre`, `jahrgang`, `alkoholgehalt`, `flaschengroesse`, `fassart`, `abfueller`, `kaufdatum`, `kaufpreis`, `kaufort`, `lagerort`, `anzahl`, `bemerkungen`; sets `fuellstand` itself.
+ * Writes `flaschen`: asks `anzahl`, `fassart`, `kaufort`, `jahrgang`, `lagerort`, `abfueller`, `brennerei`, `kaufdatum`, `kaufpreis`, `whisky_typ`, `alter_jahre`, `bemerkungen`, `bezeichnung`, `alkoholgehalt`, `flaschengroesse`; sets `fuellstand` itself.
  * The hook OWNS: the form(s) with exactly these fields and the plan's required
  * ingredients, one record search per picked field (columns and filter from
  * the plan), and the submit plan with its fixed and derived values. A page
@@ -16,25 +16,25 @@
  *   messages  the sentence for an empty required field, per field
  *
  *   const flow = useFlascheAufnehmenFlow({
- *     steps: { brennerei: 1, bezeichnung: 2, whisky_typ: 2, alter_jahre: 2, jahrgang: 2, alkoholgehalt: 2, flaschengroesse: 2, fassart: 2, abfueller: 2, kaufdatum: 2, kaufpreis: 2, kaufort: 2, lagerort: 2, anzahl: 2, bemerkungen: 2 },
+ *     steps: { brennerei: 1, anzahl: 2, fassart: 2, kaufort: 2, jahrgang: 2, lagerort: 2, abfueller: 2, kaufdatum: 2, kaufpreis: 2, whisky_typ: 2, alter_jahre: 2, bemerkungen: 2, bezeichnung: 2, alkoholgehalt: 2, flaschengroesse: 2 },
  *     items: { brennerei: r => ({ id: r.id, title: fieldText(r, 'name') }) },
  *   });
  *   <IntentWizardShell forms={flow.forms} draftKey={flow.draftKey} …>
  *     <EntitySelectStep {...flow.picks.brennerei.select} {...flow.pick('brennerei')} />
- *     <Bound form={flow.forms.flaschen} name="bezeichnung" />
- *     <Bound form={flow.forms.flaschen} name="whisky_typ" />
- *     <Bound form={flow.forms.flaschen} name="alter_jahre" />
- *     <Bound form={flow.forms.flaschen} name="jahrgang" />
- *     <Bound form={flow.forms.flaschen} name="alkoholgehalt" />
- *     <Bound form={flow.forms.flaschen} name="flaschengroesse" />
+ *     <Bound form={flow.forms.flaschen} name="anzahl" />
  *     <Bound form={flow.forms.flaschen} name="fassart" />
+ *     <Bound form={flow.forms.flaschen} name="kaufort" />
+ *     <Bound form={flow.forms.flaschen} name="jahrgang" />
+ *     <Bound form={flow.forms.flaschen} name="lagerort" />
  *     <Bound form={flow.forms.flaschen} name="abfueller" />
  *     <Bound form={flow.forms.flaschen} name="kaufdatum" />
  *     <Bound form={flow.forms.flaschen} name="kaufpreis" />
- *     <Bound form={flow.forms.flaschen} name="kaufort" />
- *     <Bound form={flow.forms.flaschen} name="lagerort" />
- *     <Bound form={flow.forms.flaschen} name="anzahl" />
+ *     <Bound form={flow.forms.flaschen} name="whisky_typ" />
+ *     <Bound form={flow.forms.flaschen} name="alter_jahre" />
  *     <Bound form={flow.forms.flaschen} name="bemerkungen" />
+ *     <Bound form={flow.forms.flaschen} name="bezeichnung" />
+ *     <Bound form={flow.forms.flaschen} name="alkoholgehalt" />
+ *     <Bound form={flow.forms.flaschen} name="flaschengroesse" />
  *     <StepNav onNext={() => flow.validateStep(n)} />
  *     {!flow.submit.done && <SummaryStep forms={flow.formList} submit={flow.submit} />}
  *     {flow.submit.result && <SuccessStep result={flow.submit.result} forms={flow.formList} submit={flow.submit} />}
@@ -118,10 +118,10 @@ function hasValues(form: StepForm): boolean {
 export function useFlascheAufnehmenFlow(options: FlascheAufnehmenFlowOptions = {}) {
   const steps = { ...DEFAULT_STEPS, ...(options.steps ?? {}) } as Record<string, number>;
   const flaschen = useStepForm('flaschen', {
-    fields: ["brennerei", "bezeichnung", "whisky_typ", "alter_jahre", "jahrgang", "alkoholgehalt", "flaschengroesse", "fassart", "abfueller", "kaufdatum", "kaufpreis", "kaufort", "lagerort", "anzahl", "bemerkungen"],
-    steps: only(steps, ["brennerei", "bezeichnung", "whisky_typ", "alter_jahre", "jahrgang", "alkoholgehalt", "flaschengroesse", "fassart", "abfueller", "kaufdatum", "kaufpreis", "kaufort", "lagerort", "anzahl", "bemerkungen"]) as Record<string, number>,
-    initial: only(options.initial as FormValues | undefined, ["brennerei", "bezeichnung", "whisky_typ", "alter_jahre", "jahrgang", "alkoholgehalt", "flaschengroesse", "fassart", "abfueller", "kaufdatum", "kaufpreis", "kaufort", "lagerort", "anzahl", "bemerkungen"]),
-    messages: only(options.messages as Record<string, string> | undefined, ["brennerei", "bezeichnung", "whisky_typ", "alter_jahre", "jahrgang", "alkoholgehalt", "flaschengroesse", "fassart", "abfueller", "kaufdatum", "kaufpreis", "kaufort", "lagerort", "anzahl", "bemerkungen"]),
+    fields: ["anzahl", "fassart", "kaufort", "jahrgang", "lagerort", "abfueller", "brennerei", "kaufdatum", "kaufpreis", "whisky_typ", "alter_jahre", "bemerkungen", "bezeichnung", "alkoholgehalt", "flaschengroesse"],
+    steps: only(steps, ["anzahl", "fassart", "kaufort", "jahrgang", "lagerort", "abfueller", "brennerei", "kaufdatum", "kaufpreis", "whisky_typ", "alter_jahre", "bemerkungen", "bezeichnung", "alkoholgehalt", "flaschengroesse"]) as Record<string, number>,
+    initial: only(options.initial as FormValues | undefined, ["anzahl", "fassart", "kaufort", "jahrgang", "lagerort", "abfueller", "brennerei", "kaufdatum", "kaufpreis", "whisky_typ", "alter_jahre", "bemerkungen", "bezeichnung", "alkoholgehalt", "flaschengroesse"]),
+    messages: only(options.messages as Record<string, string> | undefined, ["anzahl", "fassart", "kaufort", "jahrgang", "lagerort", "abfueller", "brennerei", "kaufdatum", "kaufpreis", "whisky_typ", "alter_jahre", "bemerkungen", "bezeichnung", "alkoholgehalt", "flaschengroesse"]),
   });
   const forms: FlascheAufnehmenForms = { flaschen };
   // the editor of a list is not a record of its own: the review and the success
@@ -200,20 +200,20 @@ export function useFlascheAufnehmenFlow(options: FlascheAufnehmenFlowOptions = {
       if (kind === 'bool') return raw === 'true' || raw === '1' || raw === 'ja';
       return raw;
     };
-    { const v = linkedParams.get('bezeichnung'); if (v !== null && isEmptyValue(flaschen.get('bezeichnung'))) (flaschen.set as (k: string, v: unknown) => void)('bezeichnung', coerce(flaschen, 'bezeichnung', v)); }
-    { const v = linkedParams.get('whisky_typ'); if (v !== null && isEmptyValue(flaschen.get('whisky_typ'))) (flaschen.set as (k: string, v: unknown) => void)('whisky_typ', coerce(flaschen, 'whisky_typ', v)); }
-    { const v = linkedParams.get('alter_jahre'); if (v !== null && isEmptyValue(flaschen.get('alter_jahre'))) (flaschen.set as (k: string, v: unknown) => void)('alter_jahre', coerce(flaschen, 'alter_jahre', v)); }
-    { const v = linkedParams.get('jahrgang'); if (v !== null && isEmptyValue(flaschen.get('jahrgang'))) (flaschen.set as (k: string, v: unknown) => void)('jahrgang', coerce(flaschen, 'jahrgang', v)); }
-    { const v = linkedParams.get('alkoholgehalt'); if (v !== null && isEmptyValue(flaschen.get('alkoholgehalt'))) (flaschen.set as (k: string, v: unknown) => void)('alkoholgehalt', coerce(flaschen, 'alkoholgehalt', v)); }
-    { const v = linkedParams.get('flaschengroesse'); if (v !== null && isEmptyValue(flaschen.get('flaschengroesse'))) (flaschen.set as (k: string, v: unknown) => void)('flaschengroesse', coerce(flaschen, 'flaschengroesse', v)); }
+    { const v = linkedParams.get('anzahl'); if (v !== null && isEmptyValue(flaschen.get('anzahl'))) (flaschen.set as (k: string, v: unknown) => void)('anzahl', coerce(flaschen, 'anzahl', v)); }
     { const v = linkedParams.get('fassart'); if (v !== null && isEmptyValue(flaschen.get('fassart'))) (flaschen.set as (k: string, v: unknown) => void)('fassart', coerce(flaschen, 'fassart', v)); }
+    { const v = linkedParams.get('kaufort'); if (v !== null && isEmptyValue(flaschen.get('kaufort'))) (flaschen.set as (k: string, v: unknown) => void)('kaufort', coerce(flaschen, 'kaufort', v)); }
+    { const v = linkedParams.get('jahrgang'); if (v !== null && isEmptyValue(flaschen.get('jahrgang'))) (flaschen.set as (k: string, v: unknown) => void)('jahrgang', coerce(flaschen, 'jahrgang', v)); }
+    { const v = linkedParams.get('lagerort'); if (v !== null && isEmptyValue(flaschen.get('lagerort'))) (flaschen.set as (k: string, v: unknown) => void)('lagerort', coerce(flaschen, 'lagerort', v)); }
     { const v = linkedParams.get('abfueller'); if (v !== null && isEmptyValue(flaschen.get('abfueller'))) (flaschen.set as (k: string, v: unknown) => void)('abfueller', coerce(flaschen, 'abfueller', v)); }
     { const v = linkedParams.get('kaufdatum'); if (v !== null && isEmptyValue(flaschen.get('kaufdatum'))) (flaschen.set as (k: string, v: unknown) => void)('kaufdatum', coerce(flaschen, 'kaufdatum', v)); }
     { const v = linkedParams.get('kaufpreis'); if (v !== null && isEmptyValue(flaschen.get('kaufpreis'))) (flaschen.set as (k: string, v: unknown) => void)('kaufpreis', coerce(flaschen, 'kaufpreis', v)); }
-    { const v = linkedParams.get('kaufort'); if (v !== null && isEmptyValue(flaschen.get('kaufort'))) (flaschen.set as (k: string, v: unknown) => void)('kaufort', coerce(flaschen, 'kaufort', v)); }
-    { const v = linkedParams.get('lagerort'); if (v !== null && isEmptyValue(flaschen.get('lagerort'))) (flaschen.set as (k: string, v: unknown) => void)('lagerort', coerce(flaschen, 'lagerort', v)); }
-    { const v = linkedParams.get('anzahl'); if (v !== null && isEmptyValue(flaschen.get('anzahl'))) (flaschen.set as (k: string, v: unknown) => void)('anzahl', coerce(flaschen, 'anzahl', v)); }
+    { const v = linkedParams.get('whisky_typ'); if (v !== null && isEmptyValue(flaschen.get('whisky_typ'))) (flaschen.set as (k: string, v: unknown) => void)('whisky_typ', coerce(flaschen, 'whisky_typ', v)); }
+    { const v = linkedParams.get('alter_jahre'); if (v !== null && isEmptyValue(flaschen.get('alter_jahre'))) (flaschen.set as (k: string, v: unknown) => void)('alter_jahre', coerce(flaschen, 'alter_jahre', v)); }
     { const v = linkedParams.get('bemerkungen'); if (v !== null && isEmptyValue(flaschen.get('bemerkungen'))) (flaschen.set as (k: string, v: unknown) => void)('bemerkungen', coerce(flaschen, 'bemerkungen', v)); }
+    { const v = linkedParams.get('bezeichnung'); if (v !== null && isEmptyValue(flaschen.get('bezeichnung'))) (flaschen.set as (k: string, v: unknown) => void)('bezeichnung', coerce(flaschen, 'bezeichnung', v)); }
+    { const v = linkedParams.get('alkoholgehalt'); if (v !== null && isEmptyValue(flaschen.get('alkoholgehalt'))) (flaschen.set as (k: string, v: unknown) => void)('alkoholgehalt', coerce(flaschen, 'alkoholgehalt', v)); }
+    { const v = linkedParams.get('flaschengroesse'); if (v !== null && isEmptyValue(flaschen.get('flaschengroesse'))) (flaschen.set as (k: string, v: unknown) => void)('flaschengroesse', coerce(flaschen, 'flaschengroesse', v)); }
     {
       const cur = forms.flaschen.get('brennerei');
       const fromLink = linkedParams.get('brennerei');

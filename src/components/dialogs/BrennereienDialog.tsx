@@ -298,7 +298,7 @@ export function BrennereienDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="name">{labelFor('name')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="name"
-          placeholder="z. B. Lagavulin"
+          placeholder=""
           value={fields.name ?? ''}
           onChange={e => setFields(f => ({ ...f, name: e.target.value }))}
           required
@@ -313,7 +313,7 @@ export function BrennereienDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="land">{labelFor('land')} <span className="text-destructive" aria-hidden="true">*</span></Label>
         <Input
           id="land"
-          placeholder="z. B. Schottland"
+          placeholder=""
           value={fields.land ?? ''}
           onChange={e => setFields(f => ({ ...f, land: e.target.value }))}
           required
@@ -328,7 +328,7 @@ export function BrennereienDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="region">{labelFor('region')}</Label>
         <Input
           id="region"
-          placeholder="z. B. Islay"
+          placeholder=""
           value={fields.region ?? ''}
           onChange={e => setFields(f => ({ ...f, region: e.target.value }))}
         />
@@ -343,7 +343,7 @@ export function BrennereienDialog({ open, onClose, onSubmit, defaultValues, reco
           inputMode="decimal"
           step="any"
           {...numberInputProps(formEnhancements, 'gruendungsjahr')}
-          placeholder="z. B. 1816"
+          placeholder=""
           value={fields.gruendungsjahr !== undefined ? fields.gruendungsjahr : (computedValues['gruendungsjahr'] ?? '')}
           onChange={e => setFields(f => ({ ...f, gruendungsjahr: clampNumberValue(formEnhancements, 'gruendungsjahr', e.target.value) }))}
         />
@@ -356,7 +356,7 @@ export function BrennereienDialog({ open, onClose, onSubmit, defaultValues, reco
           id="website"
           type="url"
           inputMode="url"
-          placeholder="z. B. https://www.example.com"
+          placeholder=""
           value={fields.website ?? ''}
           onChange={e => setFields(f => ({ ...f, website: e.target.value }))}
         />
@@ -367,7 +367,7 @@ export function BrennereienDialog({ open, onClose, onSubmit, defaultValues, reco
         <Label htmlFor="beschreibung">{labelFor('beschreibung')}</Label>
         <Textarea
           id="beschreibung"
-          placeholder="Was zeichnet die Brennerei aus?"
+          placeholder=""
           value={fields.beschreibung ?? ''}
           onChange={e => setFields(f => ({ ...f, beschreibung: e.target.value }))}
           rows={3}
